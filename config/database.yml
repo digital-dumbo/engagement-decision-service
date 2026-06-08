@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV.fetch("ENGAGEMENT_DECISION_DATABASE_HOST", "/tmp") %>
+  port: <%= ENV.fetch("ENGAGEMENT_DECISION_DATABASE_PORT", 5432) %>
+  username: <%= ENV.fetch("ENGAGEMENT_DECISION_DATABASE_USERNAME", ENV.fetch("USER", "postgres")) %>
+  password: <%= ENV["ENGAGEMENT_DECISION_DATABASE_PASSWORD"] %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("ENGAGEMENT_DECISION_DATABASE_NAME", "engagement_decision_service_development") %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("ENGAGEMENT_DECISION_TEST_DATABASE_NAME", "engagement_decision_service_test") %>
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("ENGAGEMENT_DECISION_DATABASE_NAME", "engagement_decision_service_production") %>

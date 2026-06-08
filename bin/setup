@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+
+require "fileutils"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+Dir.chdir(APP_ROOT) do
+  system("bundle check") || system("bundle install")
+  FileUtils.mkdir_p("log")
+  FileUtils.mkdir_p("tmp/pids")
+  system("bin/rails db:create db:migrate")
+end
